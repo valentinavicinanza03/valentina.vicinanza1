@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Occhiali — Valentina Vicinanza</title>
+  <meta name="description" content="Reverse engineering e modellazione 3D di un paio di occhiali reali, con vista esplosa interattiva.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header is-scrolled">
+    <a href="index.html" class="logo">Vicinanzastudio®</a>
+    <nav class="main-nav" aria-label="Menu principale">
+      <a href="index.html#lavori">Lavori</a>
+      <a href="index.html#manifesti">Manifesti</a>
+      <a href="index.html#chi-sono">Chi sono</a>
+      <a href="index.html#laboratorio">Laboratorio</a>
+    </nav>
+    <a href="index.html#scrivimi" class="header-cta">Scrivimi</a>
+  </header>
+
+  <main id="top" class="project">
+    <article class="glass project-window">
+      <div class="project-media">
+        <div class="viewer" id="viewer" role="img" aria-label="Modello 3D degli occhiali: trascina per ruotarlo, usa la rotella per avvicinarti">
+          <p class="viewer-status" id="viewerStatus">Carico il modello 3D…</p>
+          <span class="viewer-label" id="viewerLabel">Montati</span>
+          <span class="viewer-hint">Trascina per girare · rotella per avvicinarti</span>
+        </div>
+      </div>
+      <div class="project-info">
+        <a class="chip" href="index.html#lavori" style="align-self:flex-start">← Tutti i lavori</a>
+        <div class="tags"><span class="tag">3D</span><span class="tag">[Corso]</span></div>
+        <p class="mini-label" style="margin:8px 0 0;letter-spacing:.08em">3D · COMPOSIZIONE ESPLOSA</p>
+        <h1>Occhiali</h1>
+        <p class="lead">Reverse engineering di un paio di occhiali reali: analisi dimensionale, modellazione 3D, rendering realistici e tavole tecniche.</p>
+
+        <div class="control-group">
+          <h2>Visuale e montaggio</h2>
+          <div class="chips">
+            <button type="button" class="btn" id="btnGira">Giralo</button>
+            <button type="button" class="btn" id="btnEsplodi" aria-pressed="false">Esplodi</button>
+            <button type="button" class="btn" id="btnReset">Reimposta vista</button>
+          </div>
+        </div>
+
+        <ol class="parts">
+          <li><strong>Montatura</strong>il frontale trasparente</li>
+          <li><strong>Lenti</strong>sinistra e destra</li>
+          <li><strong>Ganci</strong>i due snodi arancioni tra frontale e stanghette</li>
+          <li><strong>Stanghette</strong>sinistra e destra, poggiano sulle orecchie</li>
+        </ol>
+
+        <p class="lead" style="font-size:15px">Premi Giralo (o trascina il modello) per cambiare visuale, Esplodi per separare le parti e vederle una per una.</p>
+      </div>
+    </article>
+    <nav class="project-nav" aria-label="Altri lavori">
+      <a class="chip" href="progetto-calore.html">← Calore</a>
+      <a class="chip" href="progetto-ventaglio.html">Ventaglio →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <span>Vicinanzastudio®</span>
+    <span>© Valentina Vicinanza — San Marino, Rimini</span>
+    <a href="#top">Torna su ↑</a>
+  </footer>
+  <!-- three.js caricato da CDN tramite importmap -->
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
+  <script type="module" src="js/occhiali3d.js"></script>
+</body>
+</html>
